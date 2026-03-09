@@ -2,14 +2,62 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        abstract class Room {
+            protected int numberOfBeds;
+            protected int squareFeet;
+            protected double pricePerNight;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+            public Room(int numberOfBeds, int squareFeet, double pricePerNight) {
+                this.numberOfBeds = numberOfBeds;
+                this.squareFeet = squareFeet;
+                this.pricePerNight = pricePerNight;
+            }
+
+            public void displayRoomDetails() {
+                System.out.println("Beds: " + numberOfBeds);
+                System.out.println("Size: " + squareFeet + " sqft");
+                System.out.println("Price per night: " + pricePerNight);
+            }
         }
+
+        class SingleRoom extends Room {
+            public SingleRoom() {
+                super(1, 250, 1500.0);
+            }
+        }
+
+        class DoubleRoom extends Room {
+            public DoubleRoom() {
+                super(2, 400, 2500.0);
+            }
+        }
+
+        class SuiteRoom extends Room {
+            public SuiteRoom() {
+                super(3, 750, 5000.0);
+            }
+        }
+
+                Room singleRoom = new SingleRoom();
+                Room doubleRoom = new DoubleRoom();
+                Room suiteRoom = new SuiteRoom();
+
+                int singleAvailable = 5;
+                int doubleAvailable = 3;
+                int suiteAvailable = 2;
+
+                System.out.println("Hotel Room Initialization\n");
+
+                System.out.println("Single Room:");
+                singleRoom.displayRoomDetails();
+                System.out.println("Available: " + singleAvailable + "\n");
+
+                System.out.println("Double Room:");
+                doubleRoom.displayRoomDetails();
+                System.out.println("Available: " + doubleAvailable + "\n");
+
+                System.out.println("Suite Room:");
+                suiteRoom.displayRoomDetails();
+                System.out.println("Available: " + suiteAvailable);
     }
 }
